@@ -16,6 +16,12 @@ pkgdown website.
 
 ## Study 1: Sleep Duration and Blood Pressure
 
+Previous research using NHANES data has identified associations between
+sleep duration and cardiometabolic risk factors ([Grandner et al.
+2014](#ref-Grandner2014)). This motivates further investigation of the
+relationship between sleep duration and systolic blood pressure among US
+adults.
+
 ### Research Question
 
 Is sleep duration associated with systolic blood pressure among US
@@ -62,6 +68,13 @@ I will interpret the results as observational associations rather than
 causal effects.
 
 ## Study 2: Seasonal Patterns in Waterborne Disease Outbreaks
+
+Waterborne infectious diseases remain an important public health concern
+in the United States ([Collier et al. 2021](#ref-Collier2021)). Previous
+studies have also examined historical outbreak patterns using
+surveillance data ([Adam et al. 2016](#ref-Adam2016)). These findings
+motivate an investigation of seasonal and regional differences in
+reported waterborne disease outbreaks.
 
 ### Research Question
 
@@ -161,3 +174,19 @@ I used OpenAI ChatGPT (GPT-6) to brainstorm research questions. My
 prompt included: “Recommend a feasible BST260 project using two
 course-approved datasets that fits my background and meets the
 requirements.”
+
+Adam, E. A., J. S. Yoder, L. H. Gould, M. C. Hlavsa, and J. W. Gargano.
+2016. “Giardiasis Outbreaks in the United States, 1971–2011.”
+*Epidemiology and Infection* 144 (13): 2790–801.
+<https://doi.org/10.1017/S0950268815003040>.
+
+Collier, Sarah A., Li Deng, Elizabeth A. Adam, et al. 2021. “Estimate of
+Burden and Direct Healthcare Cost of Infectious Waterborne Disease in
+the United States.” *Emerging Infectious Diseases* 27 (1): 140–49.
+<https://doi.org/10.3201/eid2701.190676>.
+
+Grandner, Michael A., Subhajit Chakravorty, Michael L. Perlis, Linden
+Oliver, and Indira Gurubhagavatula. 2014. “Habitual Sleep Duration
+Associated with Self-Reported and Objectively Determined Cardiometabolic
+Risk Factors.” *Sleep Medicine* 15 (1): 42–50.
+<https://doi.org/10.1016/j.sleep.2013.09.012>.

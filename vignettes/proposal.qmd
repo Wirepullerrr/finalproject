@@ -4,6 +4,7 @@ title: "BST260 Final Project Proposal"
 subtitle: "Data Quality and Health Patterns in U.S. Public Health"
 author: "Zun Cao"
 date: "2026-11-18"
+bibliography: refs.bib
 ---
 
 **To: BST260 Teaching Team, Fall 2026**
@@ -15,6 +16,8 @@ For my BST260 final project, I plan to explore two public health datasets using 
 I am particularly interested in how data quality, missing values, and statistical modeling affect the interpretation of public health data. The project will include two analytical vignettes published through a pkgdown website.
 
 ## Study 1: Sleep Duration and Blood Pressure
+
+Previous research using NHANES data has identified associations between sleep duration and cardiometabolic risk factors [@Grandner2014]. This motivates further investigation of the relationship between sleep duration and systolic blood pressure among US adults.
 
 ### Research Question
 
@@ -45,6 +48,8 @@ Next, I will fit linear regression models to estimate the association between sl
 I will interpret the results as observational associations rather than causal effects.
 
 ## Study 2: Seasonal Patterns in Waterborne Disease Outbreaks
+
+Waterborne infectious diseases remain an important public health concern in the United States [@Collier2021]. Previous studies have also examined historical outbreak patterns using surveillance data [@Adam2016]. These findings motivate an investigation of seasonal and regional differences in reported waterborne disease outbreaks.
 
 ### Research Question
 
