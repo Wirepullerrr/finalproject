@@ -11,12 +11,12 @@ Source:
 
 Cao Z (2026). *finalproject: Data Quality and Health Patterns in US
 Public Health*. R package version 0.0.3,
-<https://github.com/Wirepullerrr/finalproject>.
+<https://wirepullerrr.github.io/finalproject/>.
 
     @Manual{,
       title = {finalproject: Data Quality and Health Patterns in US Public Health},
       author = {Zun Cao},
       year = {2026},
       note = {R package version 0.0.3},
-      url = {https://github.com/Wirepullerrr/finalproject},
+      url = {https://wirepullerrr.github.io/finalproject/},
     }

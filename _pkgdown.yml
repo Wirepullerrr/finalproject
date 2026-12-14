@@ -2,4 +2,38 @@ url: https://wirepullerrr.github.io/finalproject/
 
 template:
   bootstrap: 5
+  bootswatch: flatly
+  bslib:
+    primary: "#24465C"
 
+navbar:
+  structure:
+    left: [home, nhanes, waterborne, proposal, reference]
+    right: [search, github]
+
+  components:
+    home:
+      text: Home
+      href: index.html
+
+    nhanes:
+      text: NHANES
+      href: articles/nhanes-analysis.html
+
+    waterborne:
+      text: Waterborne
+      href: articles/waterborne-analysis.html
+
+    proposal:
+      text: Proposal
+      href: articles/proposal.html
+
+articles:
+  - title: Research Studies
+    contents:
+      - nhanes-analysis
+      - waterborne-analysis
+
+  - title: Project Planning
+    contents:
+      - proposal

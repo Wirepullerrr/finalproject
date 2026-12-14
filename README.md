@@ -1,61 +1,70 @@
 # finalproject
 
-BST260 Final Project — Fall 2026
+**Data Quality and Health Patterns in U.S. Public Health**  
+BST260 Final Project — Fall 2026  
+Zun Cao | Harvard University
 
-**Author:** Zun Cao  
-**Institution:** Harvard University
+## Project overview
 
-## Project Overview
+This project uses two public health datasets to explore how data quality, statistical modeling, and influential observations affect the interpretation of health patterns. The first study examines the association between sleep duration and systolic blood pressure in the NHANES teaching dataset. The second investigates seasonal differences in the frequency and size of reported waterborne outbreaks using historical CDC surveillance data.
 
-This project explores health patterns and data quality
-in two US public health datasets.
+Both studies emphasize reproducibility, uncertainty, and sensitivity analysis. Interactive graphics and searchable tables allow readers to explore the findings and compare alternative analytical choices.
 
-The analysis focuses on two research questions:
+## Study 1: Sleep duration and blood pressure
 
-1. Is sleep duration associated with systolic blood
-   pressure among US adults?
-2. Are waterborne disease outbreaks during summer
-   associated with higher reported illness counts
-   than outbreaks in other seasons?
+**6,902 complete records | 4,412 distinct participant IDs | NHANES 2009–2012**
 
-## Datasets
+After adjustment for age, gender and BMI, each additional reported hour of sleep was associated with 0.42 mmHg lower systolic blood pressure (95% CI: −0.80 to −0.05; p = 0.026). The estimated association remained negative in sensitivity analyses, but their confidence intervals included zero. These findings suggest a modest, sample-sensitive association rather than a causal effect or nationally representative estimate.
 
-### 1. NHANES
+![Forest plot comparing the adjusted sleep coefficient and two sensitivity analyses, with 95% confidence intervals.](man/figures/nhanes-overview.png)
 
-The National Health and Nutrition Examination Survey
-provides information on health and lifestyle factors.
+[**Read Study 1 and explore the interactive charts.**](https://wirepullerrr.github.io/finalproject/articles/nhanes-analysis.html)
 
-We will examine sleep duration, blood pressure,
-age, gender, and BMI.
+## Study 2: Seasonal patterns in waterborne outbreaks
 
-### 2. CDC Waterborne Outbreaks
+**3,106 outbreak reports | 1971–2023 | CDC NORS**
 
-CDC outbreak surveillance data provide information
-on reported disease outbreaks in the United States.
+Summer accounted for 47.9% of reports and had a higher median outbreak size than other seasons (12 versus 7 illnesses). However, the mean was lower in summer (92.9 versus 319.0). A single Wisconsin outbreak in 1993 accounted for approximately 61.6% of reported illnesses in the dataset. Excluding that event changed the unadjusted summer-to-other-seasons mean ratio from 0.29 to 1.33. The adjusted ratio also reversed, from 0.30 to 1.41. All four robust confidence intervals included one. Reported counts do not measure population-level incidence.
 
-We will explore seasonal and regional differences
-in waterborne disease outbreaks.
+![Mean reported illnesses per outbreak in summer and other seasons, with and without the largest outbreak.](man/figures/waterborne-overview.png)
 
-## Methods
+[**Read Study 2 and explore the interactive charts.**](https://wirepullerrr.github.io/finalproject/articles/waterborne-analysis.html)
 
-- Data cleaning and missing data analysis
-- Descriptive statistics
-- Data visualization with ggplot2
-- Regression analysis
-- Discussion of uncertainty and limitations
+## Data and scientific background
 
-## Scientific Background
+- [NHANES teaching dataset and documentation](https://cran.r-project.org/package=NHANES)
+- [CDC National Outbreak Reporting System dataset](https://data.cdc.gov/Foodborne-Waterborne-and-Related-Diseases/NORS/5xkq-dg7x/about_data)
+- Grandner et al. (2014). [Habitual sleep duration and cardiometabolic risk factors](https://doi.org/10.1016/j.sleep.2013.09.012). *Sleep Medicine*, 15(1), 42–50.
+- Collier et al. (2021). [Burden and healthcare cost of infectious waterborne disease](https://doi.org/10.3201/eid2701.190676). *Emerging Infectious Diseases*, 27(1), 140–149.
+- Mac Kenzie et al. (1994). [Milwaukee cryptosporidium outbreak](https://doi.org/10.1056/NEJM199407213310304). *New England Journal of Medicine*, 331, 161–167.
 
-Previous research using NHANES has examined associations between sleep duration and cardiometabolic risk factors, including hypertension (Grandner et al., 2014). Waterborne infectious diseases also represent an important public health burden in the United States (Collier et al., 2021). Historical outbreak studies have shown the importance of understanding transmission patterns and outbreak characteristics (Adam et al., 2016).
+## Reproducibility
 
-## References
+The two vignettes contain the data preparation, statistical analyses, code, references, limitations, and AI usage disclosures. Code is folded by default and can be expanded by readers. The original [project proposal](https://wirepullerrr.github.io/finalproject/articles/proposal.html) is retained.
 
-1. Grandner, M. A., et al. (2014). Habitual sleep duration associated with self-reported and objectively determined cardiometabolic risk factors. *Sleep Medicine*, 15(1), 42–50. https://doi.org/10.1016/j.sleep.2013.09.012
+Install the package from GitHub:
 
-2. Collier, S. A., et al. (2021). Estimate of Burden and Direct Healthcare Cost of Infectious Waterborne Disease in the United States. *Emerging Infectious Diseases*, 27(1), 140–149. https://doi.org/10.3201/eid2701.190676
+```r
+devtools::install_github("Wirepullerrr/finalproject")
+data("waterborne", package = "finalproject")
+```
 
-3. Adam, E. A., et al. (2016). Giardiasis outbreaks in the United States, 1971–2011. *Epidemiology and Infection*, 144(13), 2790–2801. https://doi.org/10.1017/S0950268815003040
+The [project website](https://wirepullerrr.github.io/finalproject/) is generated using pkgdown and hosted on GitHub Pages.
 
-## Project Website
+## AI Usage
 
-https://wirepullerrr.github.io/finalproject/
+Model: GPT-6.2.
+
+Prompts:
+
+How can I choose statistical models that are appropriate for my research questions?
+
+How can I use interactive plots and dynamic tables to help readers explore the results themselves?
+
+How can I organize the README so that readers can understand the main findings without reading all the vignettes?
+
+I also used GPT to redesign the homepage and generate custom CSS and JavaScript to improve the website's layout and visual presentation. "How can I improve the homepage design to make the research findings more visually appealing and easier to explore?"
+
+What I learned: One thing I learned from this project is that choosing a statistical model requires more than just comparing p-values. It is also important to consider the assumptions of each model and whether the results make sense in the context of the research question. I also wanted my visualizations to help readers explore the data and draw their own conclusions.
+
+More details about AI usage are included in the individual vignettes.

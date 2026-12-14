@@ -10,7 +10,8 @@
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Data Quality and Health Patterns in US Public Health">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><link href="extra.css" rel="stylesheet">
+<script src="extra.js"></script><meta property="og:title" content="Data Quality and Health Patterns in US Public Health">
 <meta name="description" content="This package explores public health patterns using NHANES and CDC disease outbreak data. It examines associations between sleep duration and blood pressure, as well as seasonal and regional patterns in waterborne disease outbreaks. It also considers data quality, missing values, and limitations.">
 <meta property="og:description" content="This package explores public health patterns using NHANES and CDC disease outbreak data. It examines associations between sleep duration and blood pressure, as well as seasonal and regional patterns in waterborne disease outbreaks. It also considers data quality, missing values, and limitations.">
 </head>
@@ -18,7 +19,7 @@
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
-    <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
+    <nav class="navbar navbar-expand-lg fixed-top bg-primary" data-bs-theme="dark" aria-label="Site navigation"><div class="container">
 
     <a class="navbar-brand me-2" href="index.html">finalproject</a>
 
@@ -31,13 +32,11 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="active nav-item"><a class="nav-link" href="index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="articles/nhanes-analysis.html">NHANES</a></li>
+<li class="nav-item"><a class="nav-link" href="articles/waterborne-analysis.html">Waterborne</a></li>
+<li class="nav-item"><a class="nav-link" href="articles/proposal.html">Proposal</a></li>
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
-<li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/proposal.html">BST260 Final Project Proposal</a></li>
-  </ul>
-</li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -54,63 +53,67 @@
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header"><h1 id="finalproject">finalproject<a class="anchor" aria-label="anchor" href="#finalproject"></a>
 </h1></div>
-<p>BST260 Final Project — Fall 2026</p>
-<p><strong>Author:</strong> Zun Cao<br><strong>Institution:</strong> Harvard University</p>
+<p><strong>Data Quality and Health Patterns in U.S. Public Health</strong><br>
+BST260 Final Project — Fall 2026<br>
+Zun Cao | Harvard University</p>
 <div class="section level2">
-<h2 id="project-overview">Project Overview<a class="anchor" aria-label="anchor" href="#project-overview"></a>
+<h2 id="project-overview">Project overview<a class="anchor" aria-label="anchor" href="#project-overview"></a>
 </h2>
-<p>This project explores health patterns and data quality in two US public health datasets.</p>
-<p>The analysis focuses on two research questions:</p>
-<ol style="list-style-type: decimal">
-<li>Is sleep duration associated with systolic blood pressure among US adults?</li>
-<li>Are waterborne disease outbreaks during summer associated with higher reported illness counts than outbreaks in other seasons?</li>
-</ol>
+<p>This project uses two public health datasets to explore how data quality, statistical modeling, and influential observations affect the interpretation of health patterns. The first study examines the association between sleep duration and systolic blood pressure in the NHANES teaching dataset. The second investigates seasonal differences in the frequency and size of reported waterborne outbreaks using historical CDC surveillance data.</p>
+<p>Both studies emphasize reproducibility, uncertainty, and sensitivity analysis. Interactive graphics and searchable tables allow readers to explore the findings and compare alternative analytical choices.</p>
 </div>
 <div class="section level2">
-<h2 id="datasets">Datasets<a class="anchor" aria-label="anchor" href="#datasets"></a>
+<h2 id="study-1-sleep-duration-and-blood-pressure">Study 1: Sleep duration and blood pressure<a class="anchor" aria-label="anchor" href="#study-1-sleep-duration-and-blood-pressure"></a>
 </h2>
-<div class="section level3">
-<h3 id="id_1-nhanes">1. NHANES<a class="anchor" aria-label="anchor" href="#id_1-nhanes"></a>
-</h3>
-<p>The National Health and Nutrition Examination Survey provides information on health and lifestyle factors.</p>
-<p>We will examine sleep duration, blood pressure, age, gender, and BMI.</p>
+<p><strong>6,902 complete records | 4,412 distinct participant IDs | NHANES 2009–2012</strong></p>
+<p>After adjustment for age, gender and BMI, each additional reported hour of sleep was associated with 0.42 mmHg lower systolic blood pressure (95% CI: −0.80 to −0.05; p = 0.026). The estimated association remained negative in sensitivity analyses, but their confidence intervals included zero. These findings suggest a modest, sample-sensitive association rather than a causal effect or nationally representative estimate.</p>
+<div class="float">
+<img src="reference/figures/nhanes-overview.png" alt="Forest plot comparing the adjusted sleep coefficient and two sensitivity analyses, with 95% confidence intervals."><div class="figcaption">Forest plot comparing the adjusted sleep coefficient and two sensitivity analyses, with 95% confidence intervals.</div>
 </div>
-<div class="section level3">
-<h3 id="id_2-cdc-waterborne-outbreaks">2. CDC Waterborne Outbreaks<a class="anchor" aria-label="anchor" href="#id_2-cdc-waterborne-outbreaks"></a>
-</h3>
-<p>CDC outbreak surveillance data provide information on reported disease outbreaks in the United States.</p>
-<p>We will explore seasonal and regional differences in waterborne disease outbreaks.</p>
-</div>
+<p><a href="https://wirepullerrr.github.io/finalproject/articles/nhanes-analysis.html"><strong>Read Study 1 and explore the interactive charts.</strong></a></p>
 </div>
 <div class="section level2">
-<h2 id="methods">Methods<a class="anchor" aria-label="anchor" href="#methods"></a>
+<h2 id="study-2-seasonal-patterns-in-waterborne-outbreaks">Study 2: Seasonal patterns in waterborne outbreaks<a class="anchor" aria-label="anchor" href="#study-2-seasonal-patterns-in-waterborne-outbreaks"></a>
+</h2>
+<p><strong>3,106 outbreak reports | 1971–2023 | CDC NORS</strong></p>
+<p>Summer accounted for 47.9% of reports and had a higher median outbreak size than other seasons (12 versus 7 illnesses). However, the mean was lower in summer (92.9 versus 319.0). A single Wisconsin outbreak in 1993 accounted for approximately 61.6% of reported illnesses in the dataset. Excluding that event changed the unadjusted summer-to-other-seasons mean ratio from 0.29 to 1.33. The adjusted ratio also reversed, from 0.30 to 1.41. All four robust confidence intervals included one. Reported counts do not measure population-level incidence.</p>
+<div class="float">
+<img src="reference/figures/waterborne-overview.png" alt="Mean reported illnesses per outbreak in summer and other seasons, with and without the largest outbreak."><div class="figcaption">Mean reported illnesses per outbreak in summer and other seasons, with and without the largest outbreak.</div>
+</div>
+<p><a href="https://wirepullerrr.github.io/finalproject/articles/waterborne-analysis.html"><strong>Read Study 2 and explore the interactive charts.</strong></a></p>
+</div>
+<div class="section level2">
+<h2 id="data-and-scientific-background">Data and scientific background<a class="anchor" aria-label="anchor" href="#data-and-scientific-background"></a>
 </h2>
 <ul>
-<li>Data cleaning and missing data analysis</li>
-<li>Descriptive statistics</li>
-<li>Data visualization with ggplot2</li>
-<li>Regression analysis</li>
-<li>Discussion of uncertainty and limitations</li>
+<li><a href="https://cran.r-project.org/package=NHANES" class="external-link">NHANES teaching dataset and documentation</a></li>
+<li><a href="https://data.cdc.gov/Foodborne-Waterborne-and-Related-Diseases/NORS/5xkq-dg7x/about_data" class="external-link">CDC National Outbreak Reporting System dataset</a></li>
+<li>Grandner et al. (2014). <a href="https://doi.org/10.1016/j.sleep.2013.09.012" class="external-link">Habitual sleep duration and cardiometabolic risk factors</a>. <em>Sleep Medicine</em>, 15(1), 42–50.</li>
+<li>Collier et al. (2021). <a href="https://doi.org/10.3201/eid2701.190676" class="external-link">Burden and healthcare cost of infectious waterborne disease</a>. <em>Emerging Infectious Diseases</em>, 27(1), 140–149.</li>
+<li>Mac Kenzie et al. (1994). <a href="https://doi.org/10.1056/NEJM199407213310304" class="external-link">Milwaukee cryptosporidium outbreak</a>. <em>New England Journal of Medicine</em>, 331, 161–167.</li>
 </ul>
 </div>
 <div class="section level2">
-<h2 id="scientific-background">Scientific Background<a class="anchor" aria-label="anchor" href="#scientific-background"></a>
+<h2 id="reproducibility">Reproducibility<a class="anchor" aria-label="anchor" href="#reproducibility"></a>
 </h2>
-<p>Previous research using NHANES has examined associations between sleep duration and cardiometabolic risk factors, including hypertension (Grandner et al., 2014). Waterborne infectious diseases also represent an important public health burden in the United States (Collier et al., 2021). Historical outbreak studies have shown the importance of understanding transmission patterns and outbreak characteristics (Adam et al., 2016).</p>
+<p>The two vignettes contain the data preparation, statistical analyses, code, references, limitations, and AI usage disclosures. Code is folded by default and can be expanded by readers. The original <a href="https://wirepullerrr.github.io/finalproject/articles/proposal.html">project proposal</a> is retained.</p>
+<p>Install the package from GitHub:</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/install-deprecated.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"Wirepullerrr/finalproject"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"waterborne"</span>, package <span class="op">=</span> <span class="st">"finalproject"</span><span class="op">)</span></span></code></pre></div>
+<p>The <a href="https://wirepullerrr.github.io/finalproject/">project website</a> is generated using pkgdown and hosted on GitHub Pages.</p>
 </div>
 <div class="section level2">
-<h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+<h2 id="ai-usage">AI Usage<a class="anchor" aria-label="anchor" href="#ai-usage"></a>
 </h2>
-<ol style="list-style-type: decimal">
-<li><p>Grandner, M. A., et al. (2014). Habitual sleep duration associated with self-reported and objectively determined cardiometabolic risk factors. <em>Sleep Medicine</em>, 15(1), 42–50. <a href="https://doi.org/10.1016/j.sleep.2013.09.012" class="external-link uri">https://doi.org/10.1016/j.sleep.2013.09.012</a></p></li>
-<li><p>Collier, S. A., et al. (2021). Estimate of Burden and Direct Healthcare Cost of Infectious Waterborne Disease in the United States. <em>Emerging Infectious Diseases</em>, 27(1), 140–149. <a href="https://doi.org/10.3201/eid2701.190676" class="external-link uri">https://doi.org/10.3201/eid2701.190676</a></p></li>
-<li><p>Adam, E. A., et al. (2016). Giardiasis outbreaks in the United States, 1971–2011. <em>Epidemiology and Infection</em>, 144(13), 2790–2801. <a href="https://doi.org/10.1017/S0950268815003040" class="external-link uri">https://doi.org/10.1017/S0950268815003040</a></p></li>
-</ol>
-</div>
-<div class="section level2">
-<h2 id="project-website">Project Website<a class="anchor" aria-label="anchor" href="#project-website"></a>
-</h2>
-<p><a href="https://wirepullerrr.github.io/finalproject/" class="uri">https://wirepullerrr.github.io/finalproject/</a></p>
+<p>Model: GPT-6.2.</p>
+<p>Prompts:</p>
+<p>How can I choose statistical models that are appropriate for my research questions?</p>
+<p>How can I use interactive plots and dynamic tables to help readers explore the results themselves?</p>
+<p>How can I organize the README so that readers can understand the main findings without reading all the vignettes?</p>
+<p>I also used GPT to redesign the homepage and generate custom CSS and JavaScript to improve the website’s layout and visual presentation. “How can I improve the homepage design to make the research findings more visually appealing and easier to explore?”</p>
+<p>What I learned: One thing I learned from this project is that choosing a statistical model requires more than just comparing p-values. It is also important to consider the assumptions of each model and whether the results make sense in the context of the research question. I also wanted my visualizations to help readers explore the data and draw their own conclusions.</p>
+<p>More details about AI usage are included in the individual vignettes.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">

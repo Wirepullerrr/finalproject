@@ -23,11 +23,18 @@ Suggests:
     quarto,
     dplyr,
     ggplot2,
-    NHANES
+    NHANES,
+    sandwich,
+    lmtest,
+    DT,
+    plotly,
+    leaflet,
+    scales
 License: Artistic-2.0
 VignetteBuilder: quarto
 Encoding: UTF-8
-URL: https://github.com/Wirepullerrr/finalproject
+URL: https://wirepullerrr.github.io/finalproject/,
+    https://github.com/Wirepullerrr/finalproject
 BugReports: https://github.com/Wirepullerrr/finalproject/issues
 Config/roxygen2/version: 8.1.1
 Roxygen: list(markdown=TRUE)
