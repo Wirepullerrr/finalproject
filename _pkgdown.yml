@@ -1,39 +1,70 @@
 url: https://wirepullerrr.github.io/finalproject/
 
+# Shown in the navbar and in browser tabs (defaults to the package name).
+title: Data Quality and Health Patterns
+
 template:
   bootstrap: 5
-  bootswatch: flatly
   bslib:
-    primary: "#24465C"
+    # Core colours; pkgdown/extra.css builds the rest of the design on these.
+    bg: "#FFFFFF"
+    fg: "#16283A"
+    primary: "#2A5C8D"
+    border-color: "#D8E0E7"
+    # Fonts are self-hosted in pkgdown/assets/fonts and declared in extra.css.
+    base_font: "Public Sans"
+    heading_font: "Source Serif 4"
+    code_font: "Source Code Pro"
+    pkgdown-nav-height: 64px
+
+home:
+  title: Data Quality and Health Patterns in U.S. Public Health
+  description: >
+    Two exploratory analyses of U.S. public health data: sleep duration and
+    blood pressure in NHANES, and seasonal patterns in CDC waterborne
+    outbreak reports.
+  sidebar: false
 
 navbar:
   structure:
-    left: [home, nhanes, waterborne, proposal, reference]
+    left: [nhanes, waterborne, proposal, data]
     right: [search, github]
-
   components:
-    home:
-      text: Home
-      href: index.html
-
     nhanes:
-      text: NHANES
+      text: Sleep and blood pressure
       href: articles/nhanes-analysis.html
-
     waterborne:
-      text: Waterborne
+      text: Waterborne outbreaks
       href: articles/waterborne-analysis.html
-
     proposal:
       text: Proposal
       href: articles/proposal.html
+    data:
+      text: Data
+      href: reference/index.html
 
 articles:
-  - title: Research Studies
+  - title: Research studies
     contents:
       - nhanes-analysis
       - waterborne-analysis
 
-  - title: Project Planning
+  - title: Project planning
     contents:
       - proposal
+
+reference:
+  - title: Datasets
+    desc: Data shipped with the package. Study 2 uses `waterborne`.
+    contents:
+      - waterborne
+      - cdcfiremort
+      - cdcmurd
+      - gunleg
+
+footer:
+  structure:
+    left: [project]
+    right: [built_with]
+  components:
+    project: "Zun Cao, Harvard University. BST260 final project, Fall 2026."

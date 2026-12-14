@@ -79,83 +79,10 @@ Show R code
 ``` r
 
 library(dplyr)
-```
-
-    Warning: package 'dplyr' was built under R version 4.6.2
-
-    Attaching package: 'dplyr'
-
-    The following objects are masked from 'package:stats':
-
-        filter, lag
-
-    The following objects are masked from 'package:base':
-
-        intersect, setdiff, setequal, union
-
-Show R code
-
-``` r
-
 library(ggplot2)
-```
-
-    Warning: package 'ggplot2' was built under R version 4.6.2
-
-Show R code
-
-``` r
-
 library(plotly)
-```
-
-    Warning: package 'plotly' was built under R version 4.6.2
-
-    Attaching package: 'plotly'
-
-    The following object is masked from 'package:ggplot2':
-
-        last_plot
-
-    The following object is masked from 'package:stats':
-
-        filter
-
-    The following object is masked from 'package:graphics':
-
-        layout
-
-Show R code
-
-``` r
-
 library(sandwich)
-```
-
-    Warning: package 'sandwich' was built under R version 4.6.2
-
-Show R code
-
-``` r
-
 library(lmtest)
-```
-
-    Warning: package 'lmtest' was built under R version 4.6.2
-
-    Loading required package: zoo
-
-    Warning: package 'zoo' was built under R version 4.6.2
-
-    Attaching package: 'zoo'
-
-    The following objects are masked from 'package:base':
-
-        as.Date, as.Date.numeric
-
-Show R code
-
-``` r
 
 data("waterborne", package = "finalproject")
 
@@ -421,9 +348,6 @@ plot_ly(x = month.abb, y = years, z = heat_z, type = "heatmap",
   layout(xaxis = list(title = "Month", categoryorder = "array", categoryarray = month.abb),
          yaxis = list(title = "Year"), margin = list(l = 65), height = 500)
 ```
-
-    Warning: Specifying width/height in layout() is now deprecated.
-    Please specify in ggplotly() or plot_ly()
 
 The heatmap shows the concentration of reports in June–August,
 particularly in more recent years. July has the highest total number of

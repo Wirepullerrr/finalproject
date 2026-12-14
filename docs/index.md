@@ -1,27 +1,41 @@
-# finalproject
-
-**Data Quality and Health Patterns in U.S. Public Health**\
-BST260 Final Project — Fall 2026\
-Zun Cao \| Harvard University
-
-## Project overview
+# Data Quality and Health Patterns in U.S. Public Health
 
 This project uses two public health datasets to explore how data
 quality, statistical modeling, and influential observations affect the
-interpretation of health patterns. The first study examines the
-association between sleep duration and systolic blood pressure in the
-NHANES teaching dataset. The second investigates seasonal differences in
-the frequency and size of reported waterborne outbreaks using historical
-CDC surveillance data.
+interpretation of health patterns.
 
-Both studies emphasize reproducibility, uncertainty, and sensitivity
-analysis. Interactive graphics and searchable tables allow readers to
-explore the findings and compare alternative analytical choices.
+Zun Cao, Harvard University. BST260 final project, Fall 2026.
+
+## Key estimates
+
+Every headline estimate from the two studies, with its 95% confidence
+interval. The dashed line marks no difference: 0 mmHg in Study 1 and a
+ratio of 1 in Study 2.
+
+| Study 1, adjusted for age, gender and BMI | Sample | Records | Estimate | 95% CI |
+|:---|:---|---:|---:|---:|
+| All complete adult records | Full | 6,902 | −0.42 | −0.80 to −0.05 |
+| Sleep of 4–10 hours only | Sensitivity | 6,798 | −0.34 | −0.74 to 0.06 |
+| One record per participant | Sensitivity | 4,412 | −0.31 | −0.66 to 0.05 |
+
+| Study 2, summer versus other seasons | Sample | Records | Mean ratio | 95% CI |
+|:---|:---|---:|---:|---:|
+| All reports, unadjusted | Full | 3,106 | 0.29 | 0.06 to 1.38 |
+| All reports, adjusted | Full | 3,106 | 0.30 | 0.06 to 1.48 |
+| Without the 1993 outbreak, unadjusted | Sensitivity | 3,105 | 1.33 | 0.86 to 2.04 |
+| Without the 1993 outbreak, adjusted | Sensitivity | 3,105 | 1.41 | 0.91 to 2.16 |
+
+Full: the complete analysis sample. Sensitivity: the same model refitted
+on a reduced sample. Study 1 intervals use participant-clustered
+standard errors (HC3 for one record per participant); Study 2 intervals
+use robust HC0 standard errors, and its adjusted models add region,
+reporting period and exposure category.
 
 ## Study 1: Sleep duration and blood pressure
 
-**6,902 complete records \| 4,412 distinct participant IDs \| NHANES
-2009–2012**
+**Question:** Among adults aged 20 years or older in the NHANES teaching
+dataset, is reported sleep duration associated with systolic blood
+pressure after accounting for age, gender and BMI?
 
 After adjustment for age, gender and BMI, each additional reported hour
 of sleep was associated with 0.42 mmHg lower systolic blood pressure
@@ -31,19 +45,19 @@ included zero. These findings suggest a modest, sample-sensitive
 association rather than a causal effect or nationally representative
 estimate.
 
-![Forest plot comparing the adjusted sleep coefficient and two
-sensitivity analyses, with 95% confidence
-intervals.](reference/figures/nhanes-overview.png)
+- **Data:** NHANES teaching dataset, 2009–2012 survey cycles
+- **Sample:** 6,902 complete records from 4,412 distinct participant IDs
+- **Model:** Linear regression with participant-clustered standard
+  errors
 
-Forest plot comparing the adjusted sleep coefficient and two sensitivity
-analyses, with 95% confidence intervals.
-
-[**Read Study 1 and explore the interactive
-charts.**](https://wirepullerrr.github.io/finalproject/articles/nhanes-analysis.html)
+[Read Study 1 and explore the interactive
+charts](https://wirepullerrr.github.io/finalproject/articles/nhanes-analysis.html)
 
 ## Study 2: Seasonal patterns in waterborne outbreaks
 
-**3,106 outbreak reports \| 1971–2023 \| CDC NORS**
+**Question:** Among reported waterborne outbreaks, are those beginning
+in June–August associated with a higher mean reported illness count per
+outbreak than those beginning in other months?
 
 Summer accounted for 47.9% of reports and had a higher median outbreak
 size than other seasons (12 versus 7 illnesses). However, the mean was
@@ -54,15 +68,12 @@ ratio from 0.29 to 1.33. The adjusted ratio also reversed, from 0.30 to
 1.41. All four robust confidence intervals included one. Reported counts
 do not measure population-level incidence.
 
-![Mean reported illnesses per outbreak in summer and other seasons, with
-and without the largest
-outbreak.](reference/figures/waterborne-overview.png)
+- **Data:** CDC National Outbreak Reporting System, 1971–2023
+- **Sample:** 3,106 waterborne outbreak reports
+- **Model:** Poisson mean model with robust (HC0) standard errors
 
-Mean reported illnesses per outbreak in summer and other seasons, with
-and without the largest outbreak.
-
-[**Read Study 2 and explore the interactive
-charts.**](https://wirepullerrr.github.io/finalproject/articles/waterborne-analysis.html)
+[Read Study 2 and explore the interactive
+charts](https://wirepullerrr.github.io/finalproject/articles/waterborne-analysis.html)
 
 ## Data and scientific background
 
@@ -81,6 +92,10 @@ charts.**](https://wirepullerrr.github.io/finalproject/articles/waterborne-analy
   Journal of Medicine*, 331, 161–167.
 
 ## Reproducibility
+
+Both studies emphasize reproducibility, uncertainty, and sensitivity
+analysis. Interactive graphics and searchable tables allow readers to
+explore the findings and compare alternative analytical choices.
 
 The two vignettes contain the data preparation, statistical analyses,
 code, references, limitations, and AI usage disclosures. Code is folded
@@ -114,10 +129,10 @@ explore the results themselves?
 How can I organize the README so that readers can understand the main
 findings without reading all the vignettes?
 
-I also used GPT to redesign the homepage and generate custom CSS and
-JavaScript to improve the website’s layout and visual presentation. “How
-can I improve the homepage design to make the research findings more
-visually appealing and easier to explore?”
+I also used Claude Opus 5.5 to redesign the homepage and generate custom
+CSS and JavaScript to improve the website’s layout and visual
+presentation. “How can I improve the homepage design to make the
+research findings more visually appealing and easier to explore?”
 
 What I learned: One thing I learned from this project is that choosing a
 statistical model requires more than just comparing p-values. It is also

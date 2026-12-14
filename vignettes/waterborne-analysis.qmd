@@ -13,6 +13,7 @@ vignette: >
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 execute:
+  warning: false
   message: false
   fig-width: 7
   fig-height: 4.5
